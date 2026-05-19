@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Government of Kerala</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #1a5c38;
+      --green-dark:  #0f2d1c;
+      --green-light: #eaf4ee;
+      --gold:        #c8901a;
+      --gold-light:  #fdf3e0;
+      --text-main:   #111c14;
+      --text-muted:  #5a6e60;
+      --border:      rgba(26,92,56,0.12);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    /* ── TOP STRIP ── */
+    .top-strip {
+      background: var(--green);
+      text-align: center;
+      padding: 7px 1rem;
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.05em;
+    }
+    .top-strip span { color: var(--gold); font-weight: 500; }
+
+    /* ── NAVBAR ── */
+    .gov-nav {
+      background: #fff;
+      border-bottom: 3px solid var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+    .gov-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .gov-emblem {
+      width: 42px;
+      height: 42px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      margin: 0;
+    }
+    .nav-links a {
+      display: block;
+      height: 66px;
+      line-height: 66px;
+      padding: 0 18px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green);
+      border-bottom-color: var(--gold);
+    }
+    .nav-search {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-search input {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 13px;
+      width: 190px;
+      outline: none;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .nav-search input:focus { border-color: var(--green); }
+    .nav-search input::placeholder { color: #aab8af; }
+    .nav-search button {
+      background: var(--green);
+      border: none;
+      border-radius: 4px;
+      padding: 7px 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+    .nav-search button:hover { background: var(--green-dark); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--green-dark);
+      padding: 52px 2rem 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 50%, rgba(200,144,26,0.08) 0%, transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(26,92,56,0.4) 0%, transparent 50%);
+    }
+    .page-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .page-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      display: block;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .page-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: rgba(200,144,26,0.85);
+      margin-bottom: 0;
+    }
+    .page-rule {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin: 16px 0 18px;
+    }
+    .page-meta {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+    .meta-chip span { color: var(--gold); font-weight: 500; }
+
+    /* ── MAIN CONTENT ── */
+    .contact-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 2rem 80px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+    .section-count {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      background: var(--green-light);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    /* two-column layout */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── INFO COLUMN ── */
+    .info-col {}
+
+    .info-intro {
+      font-size: 14.5px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: box-shadow 0.25s;
+    }
+    .contact-card:hover {
+      box-shadow: 0 8px 28px rgba(15,45,28,0.09);
+    }
+    .contact-card-top {
+      height: 3px;
+      background: var(--green);
+    }
+    .contact-card-top.gold { background: var(--gold); }
+    .contact-card-body {
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--green-light);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .contact-card-text {}
+    .contact-card-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .contact-card-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .contact-card-value a {
+      color: var(--green);
+      text-decoration: none;
+    }
+    .contact-card-value a:hover { text-decoration: underline; }
+    .contact-card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    /* office hours */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+      margin-top: 6px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .hours-row .day { font-weight: 400; }
+    .hours-row .time { font-weight: 500; color: var(--text-main); }
+    .hours-row .closed { color: #c0392b; font-weight: 500; }
+
+    /* ── FORM COLUMN ── */
+    .form-col {}
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(15,45,28,0.07);
+    }
+    .form-card-header {
+      background: var(--green);
+      padding: 20px 28px;
+    }
+    .form-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .form-card-sub {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.04em;
+    }
+    .form-body {
+      padding: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .form-label .req { color: var(--gold); margin-left: 2px; }
+
+    .form-control-gov {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    .form-control-gov:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26,92,56,0.08);
+    }
+    .form-control-gov::placeholder { color: #b8c8bc; }
+    textarea.form-control-gov {
+      resize: vertical;
+      min-height: 110px;
+    }
+    select.form-control-gov {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6e60' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .form-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 300;
+      flex: 1;
+    }
+    .form-note a { color: var(--green); text-decoration: none; }
+
+    .btn-submit {
+      background: var(--green);
+      border: none;
+      border-radius: 4px;
+      padding: 11px 28px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-submit:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* success message */
+    .success-msg {
+      display: none;
+      background: var(--green-light);
+      border: 1px solid rgba(26,92,56,0.2);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: var(--green);
+      font-weight: 500;
+      align-items: center;
+      gap: 10px;
+    }
+    .success-msg.show { display: flex; }
+
+    /* ── OFFICES MAP-LIKE SECTION ── */
+    .offices-section {
+      background: var(--green-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 2rem;
+    }
+    .offices-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .offices-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .offices-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--green);
+      display: block;
+    }
+    .offices-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 32px;
+    }
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .office-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: box-shadow 0.25s;
+    }
+    .office-card:hover { box-shadow: 0 8px 28px rgba(15,45,28,0.1); }
+    .office-card-bar {
+      height: 3px;
+      background: var(--gold);
+    }
+    .office-card-bar.green { background: var(--green); }
+    .office-card-body {
+      padding: 20px 22px 22px;
+    }
+    .office-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+    .office-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .office-detail .od-icon { flex-shrink: 0; margin-top: 1px; font-size: 13px; }
+    .office-detail a { color: var(--green); text-decoration: none; }
+    .office-detail a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 2rem 24px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 20px;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .footer-brand-name span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-col-title {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-links-list a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+    .footer-links-list a:hover { color: rgba(255,255,255,0.85); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .offices-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav-links, .nav-search { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .offices-grid { grid-template-columns: 1fr; }
+      .form-footer { flex-direction: column; align-items: stretch; }
+      .btn-submit { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="top-strip">
+  Official Website of the <span>Government of Kerala</span> &nbsp;·&nbsp; Sworn in: 18 May 2026
+</div>
+
+<!-- NAVBAR -->
+<nav class="gov-nav">
+  <div class="nav-inner">
+    <a class="gov-brand" href="index1.html">
+      <div class="gov-emblem">KL</div>
+      <div>
+        <div class="brand-name">Government of Kerala</div>
+        <span class="brand-sub">Official Portal · 2026</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index1.html">Home</a></li>
+      <li><a href="ministers.html">Ministers</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-search">
+      <input type="search" placeholder="Search…">
+      <button type="button">Search</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-eyebrow">UDF Government · Kerala 2026</div>
+    <h1 class="page-title">Contact Us</h1>
+    <p class="page-subtitle">Reach the Office of the Chief Minister & Secretariat</p>
+    <div class="page-rule"></div>
+    <div class="page-meta">
+      <div class="meta-chip">Helpline <span>1800-425-1550</span></div>
+      <div class="meta-chip">Email <span>cm@kerala.gov.in</span></div>
+      <div class="meta-chip">Office Hours <span>Mon – Sat, 10 AM – 5 PM</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTACT SECTION -->
+<div class="contact-section">
+  <div class="section-head">
+    <div class="section-title">Get in Touch</div>
+    <div class="section-count">Public Grievance Portal</div>
+  </div>
+
+  <div class="contact-layout">
+
+    
+
+      <!-- Phone -->
+      <div class="contact-card">
+        <div class="contact-card-top"></div>
+        <div class="contact-card-body">
+          <div class="contact-icon">📞</div>
+          <div class="contact-card-text">
+            <div class="contact-card-label">Helpline</div>
+            <div class="contact-card-value"><a href="tel:18004251550">1800-425-1550</a> &nbsp;·&nbsp; <a href="tel:04712333413">0471-233-3413</a></div>
+            <div class="contact-card-sub">Toll-free · Available Mon–Sat, 10 AM – 5 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-card">
+        <div class="contact-card-top gold"></div>
+        <div class="contact-card-body">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-card-text">
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-value"><a href="mailto:cm@kerala.gov.in">cm@kerala.gov.in</a></div>
+            <div class="contact-card-sub">Chief Minister's Office — Replies within 7 working days</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="contact-card">
+        <div class="contact-card-top"></div>
+        <div class="contact-card-body">
+          <div class="contact-icon">🏛</div>
+          <div class="contact-card-text">
+            <div class="contact-card-label">Secretariat Address</div>
+            <div class="contact-card-value">Kerala Government Secretariat<br>Thiruvananthapuram – 695 001</div>
+            <div class="contact-card-sub">Opposite to Padmanabha Swamy Temple</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office Hours -->
+      <div class="contact-card">
+        <div class="contact-card-top gold"></div>
+        <div class="contact-card-body">
+          <div class="contact-icon">🕙</div>
+          <div class="contact-card-text">
+            <div class="contact-card-label">Office Hours</div>
+            <div style="margin-top: 6px;" class="hours-grid">
+              <div class="hours-row"><span class="day">Monday</span><span class="time">10:00 – 17:00</span></div>
+              <div class="hours-row"><span class="day">Tuesday</span><span class="time">10:00 – 17:00</span></div>
+              <div class="hours-row"><span class="day">Wednesday</span><span class="time">10:00 – 17:00</span></div>
+              <div class="hours-row"><span class="day">Thursday</span><span class="time">10:00 – 17:00</span></div>
+              <div class="hours-row"><span class="day">Friday</span><span class="time">10:00 – 17:00</span></div>
+              <div class="hours-row"><span class="day">Saturday</span><span class="time">10:00 – 13:00</span></div>
+              <div class="hours-row"><span class="day">Sunday</span><span class="closed">Closed</span></div>
+              <div class="hours-row"><span class="day">Public Holidays</span><span class="closed">Closed</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /info-col -->
+
+    <!-- FORM COLUMN -->
+    <div class="form-col">
+      <div class="form-card">
+        <div class="form-card-header">
+          <div class="form-card-title">Send a Message</div>
+          <div class="form-card-sub">Public Grievance · RTI Requests · General Enquiries</div>
+        </div>
+        <div class="form-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" class="form-control-gov" id="f-name" placeholder="e.g. Rajan Pillai" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Aadhaar / ID No.</label>
+              <input type="text" class="form-control-gov" id="f-id" placeholder="Optional">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address <span class="req">*</span></label>
+              <input type="email" class="form-control-gov" id="f-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control-gov" id="f-phone" placeholder="+91 98000 00000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">District <span class="req">*</span></label>
+            <select class="form-control-gov" id="f-district" required>
+              <option value="" disabled selected>Select your district</option>
+              <option>Thiruvananthapuram</option>
+              <option>Kollam</option>
+              <option>Pathanamthitta</option>
+              <option>Alappuzha</option>
+              <option>Kottayam</option>
+              <option>Idukki</option>
+              <option>Ernakulam</option>
+              <option>Thrissur</option>
+              <option>Palakkad</option>
+              <option>Malappuram</option>
+              <option>Kozhikode</option>
+              <option>Wayanad</option>
+              <option>Kannur</option>
+              <option>Kasaragod</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subject / Category <span class="req">*</span></label>
+            <select class="form-control-gov" id="f-subject" required>
+              <option value="" disabled selected>Select a category</option>
+              <option>General Enquiry</option>
+              <option>Public Grievance</option>
+              <option>RTI Request</option>
+              <option>Infrastructure & Roads</option>
+              <option>Health & Medical</option>
+              <option>Education</option>
+              <option>Land & Revenue</option>
+              <option>Law & Order</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Message <span class="req">*</span></label>
+            <textarea class="form-control-gov" id="f-message" placeholder="Describe your concern or enquiry in detail…" required></textarea>
+          </div>
+
+          <div class="form-footer">
+            <div class="form-note">
+              By submitting, you agree to our <a href="#">Privacy Policy</a>. A reference number will be emailed to you.
+            </div>
+            <button type="button" class="btn-submit" id="submit-btn">
+              Submit →
+            </button>
+          </div>
+
+          <div class="success-msg" id="success-msg">
+            ✅ &nbsp;Your message has been received. Reference ID: <strong id="ref-id"></strong>
+          </div>
+        </div>
+      </div>
+    </div><!-- /form-col -->
+
+  </div><!-- /contact-layout -->
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('submit-btn').addEventListener('click', function () {
+    const name    = document.getElementById('f-name').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+    const district = document.getElementById('f-district').value;
+    const subject = document.getElementById('f-subject').value;
+    const message = document.getElementById('f-message').value.trim();
+
+    if (!name || !email || !district || !subject || !message) {
+      alert('Please fill in all required fields (marked with *).');
+      return;
+    }
+
+    // Generate reference ID
+    const ref = 'KL-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2,6).toUpperCase();
+    document.getElementById('ref-id').textContent = ref;
+    document.getElementById('success-msg').classList.add('show');
+
+    // Reset form
+    ['f-name','f-id','f-email','f-phone','f-message'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('f-district').selectedIndex = 0;
+    document.getElementById('f-subject').selectedIndex = 0;
+
+    this.disabled = true;
+    this.textContent = 'Submitted ✓';
+    this.style.background = '#2d7d50';
+  });
+</script>
+</body>
+</html>

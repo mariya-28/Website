@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minister Profile – Government of Kerala</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #1a5c38;
+      --green-dark:  #0f2d1c;
+      --green-light: #eaf4ee;
+      --gold:        #c8901a;
+      --gold-light:  #fdf3e0;
+      --text-main:   #111c14;
+      --text-muted:  #5a6e60;
+      --border:      rgba(26,92,56,0.12);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    /* ── TOP STRIP ── */
+    .top-strip {
+      background: var(--green);
+      text-align: center;
+      padding: 7px 1rem;
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.05em;
+    }
+    .top-strip span { color: var(--gold); font-weight: 500; }
+
+    /* ── NAVBAR ── */
+    .gov-nav {
+      background: #fff;
+      border-bottom: 3px solid var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+    .gov-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .gov-emblem {
+      width: 42px;
+      height: 42px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: #fff;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      margin: 0;
+    }
+    .nav-links a {
+      display: block;
+      height: 66px;
+      line-height: 66px;
+      padding: 0 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); border-bottom-color: var(--gold); }
+
+    /* ── BACK BUTTON ── */
+    .back-bar {
+      background: var(--green-light);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .back-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--green);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+      box-shadow: 0 1px 4px rgba(15,45,28,0.07);
+    }
+    .back-btn:hover {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15,45,28,0.18);
+      transform: translateX(-2px);
+    }
+    .back-btn svg { width: 14px; height: 14px; flex-shrink: 0; transition: transform 0.15s; }
+    .back-btn:hover svg { transform: translateX(-2px); }
+
+    .breadcrumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 10px;
+    }
+    .breadcrumb-trail a { color: var(--green); text-decoration: none; }
+    .breadcrumb-trail a:hover { text-decoration: underline; }
+    .breadcrumb-sep { color: var(--border); }
+
+    /* ── HERO ── */
+    .profile-hero {
+      background: var(--green-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 40%, rgba(200,144,26,0.1) 0%, transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(26,92,56,0.5) 0%, transparent 50%);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 2rem 52px;
+      display: flex;
+      align-items: flex-end;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-photo-wrap {
+      width: 180px;
+      height: 210px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 3px solid rgba(200,144,26,0.4);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      background: var(--green);
+      position: relative;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .hero-initials {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+    }
+    .hero-info { flex: 1; }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before { content:''; width:24px; height:1px; background:var(--gold); display:block; }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 50px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .hero-portfolio {
+      font-size: 15px;
+      color: rgba(200,144,26,0.9);
+      font-weight: 400;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-tag span { color: #fff; font-weight: 500; }
+
+    /* ── CONTENT ── */
+    .profile-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 2rem 80px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Section headings */
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(15,45,28,0.05);
+    }
+    .info-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #3a4e3e;
+      font-weight: 300;
+    }
+    .bio-text p { margin-bottom: 12px; }
+    .bio-text p:last-child { margin-bottom: 0; }
+
+    /* Details table */
+    .detail-row {
+      display: flex;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      width: 130px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .detail-value {
+      font-size: 13.5px;
+      color: var(--text-main);
+      font-weight: 400;
+      flex: 1;
+      line-height: 1.5;
+    }
+    .detail-value a {
+      color: var(--green);
+      text-decoration: none;
+    }
+    .detail-value a:hover { text-decoration: underline; }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--green-light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .contact-header {
+      background: var(--green);
+      padding: 14px 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .contact-body { padding: 20px; }
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-icon {
+      width: 32px;
+      height: 32px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(15,45,28,0.1);
+    }
+    .contact-text { font-size: 13px; color: var(--text-main); line-height: 1.5; }
+    .contact-text strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 500; margin-bottom: 2px; }
+
+    /* Portfolio badges */
+    .portfolio-badge {
+      display: inline-block;
+      background: var(--green-light);
+      border: 1px solid rgba(26,92,56,0.18);
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green);
+      margin: 4px 4px 4px 0;
+    }
+
+    /* Loading */
+    .skeleton {
+      background: linear-gradient(90deg, #e8f4ec 25%, #d0e8d8 50%, #e8f4ec 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* Footer */
+    footer { background: var(--green-dark); color: rgba(255,255,255,0.4); }
+    .footer-inner { max-width:1200px; margin:0 auto; padding:28px 2rem; display:flex; justify-content:space-between; align-items:center; }
+    .footer-inner span { font-size:12px; }
+    .footer-brand { font-family:'Cormorant Garamond',serif; font-size:16px; color:#fff; }
+    .footer-brand em { color:var(--gold); font-style:normal; }
+
+    @media(max-width:860px) {
+      .profile-content { grid-template-columns:1fr; }
+      .hero-inner { flex-direction:column; align-items:flex-start; gap:24px; }
+      .hero-photo-wrap { width:140px; height:165px; }
+    }
+    @media(max-width:600px) {
+      .nav-links { display:none; }
+      .detail-label { width:100px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-strip">
+  Official Website of the <span>Government of Kerala</span> &nbsp;·&nbsp; Sworn in: 18 May 2026
+</div>
+
+<nav class="gov-nav">
+  <div class="nav-inner">
+    <a class="gov-brand" href="index1.html">
+      <div class="gov-emblem">KL</div>
+      <div>
+        <div class="brand-name">Government of Kerala</div>
+        <span class="brand-sub">Official Portal · 2026</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index1.html">Home</a></li>
+      <li><a href="ministers.html" class="active">Ministers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- BACK BAR -->
+<div class="back-bar">
+  <div class="back-bar-inner">
+    <a class="back-btn" href="ministers.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Back to Ministers
+    </a>
+    <div class="breadcrumb-trail">
+      <a href="ministers.html">Council of Ministers</a>
+      <span class="breadcrumb-sep">›</span>
+      <span id="bc-name">Minister Profile</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="profile-hero">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap" id="hero-photo">
+      <img id="hero-img" src="" alt="" style="display:none"
+           onerror="this.style.display='none';document.getElementById('hero-initials').style.display='flex'">
+      <div class="hero-initials" id="hero-initials"></div>
+    </div>
+    <div class="hero-info">
+      <div class="hero-eyebrow" id="hero-role">Minister</div>
+      <div class="hero-name" id="hero-name">Loading…</div>
+      <div class="hero-portfolio" id="hero-portfolio"></div>
+      <div class="hero-tags" id="hero-tags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="profile-content">
+  <!-- LEFT -->
+  <div>
+    <div class="section-label">Biography</div>
+    <div class="info-card">
+      <div class="info-card-title" id="bio-title">About</div>
+      <div class="bio-text" id="bio-text">
+        <div class="skeleton" style="height:14px;margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:14px;margin-bottom:8px;width:90%;"></div>
+        <div class="skeleton" style="height:14px;width:75%;"></div>
+      </div>
+    </div>
+
+    <div class="section-label">Portfolios</div>
+    <div class="info-card">
+      <div class="info-card-title">Ministry & Responsibilities</div>
+      <div id="portfolio-badges"></div>
+    </div>
+
+    <div class="section-label">Personal Details</div>
+    <div class="info-card">
+      <div class="info-card-title">Personal Information</div>
+      <div id="personal-details"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div>
+    <div class="section-label">Contact</div>
+    <div class="contact-card">
+      <div class="contact-header">📬 Official Contact</div>
+      <div class="contact-body" id="contact-info"></div>
+    </div>
+
+    <div class="section-label">Political Info</div>
+    <div class="info-card">
+      <div id="political-details"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:10px;">
+      <a class="back-btn" href="ministers.html" style="justify-content:center;width:100%;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to All Ministers
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Government of <em>Kerala</em></div>
+    <span>© 2026 · Official Portal · UDF Cabinet</span>
+  </div>
+</footer>
+
+<script>
+// ─── All minister data ───
+const MINISTERS = {
+  cm: {
+    name: "V. D. Satheesan",
+    role: "★ Chief Minister",
+    portfolio: "Finance · General Administration · Home · Oversees all portfolios",
+    portfolios: ["Finance","General Administration","Home Affairs","Vigilance","Personnel & Administrative Reforms","All Residual Subjects"],
+    party: "Indian National Congress (INC)",
+    constituency: "Paravur, Ernakulam",
+    wiki: "V._D._Satheesan",
+    position: "13th Chief Minister of Kerala",
+    since: "18 May 2026",
+    born: "31 July 1966",
+    education: "LLB (Government Law College, Thiruvananthapuram)",
+    profession: "Advocate, Politician",
+    languages: "Malayalam, English",
+    address: {
+      office: "Chief Minister's Office, Main Block, Secretariat, Thiruvananthapuram – 695 001",
+      residence: "Cliff House (Official Residence), Thiruvananthapuram",
+    },
+    phone: "+91-471-2333 800",
+    email: "cm@kerala.gov.in",
+    website: "https://vdsatheesan.in",
+    bio: `V. D. Satheesan (Veena Damodara Satheesan) is an Indian politician and senior leader of the Indian National Congress. A six-term MLA from Paravur constituency in Ernakulam district, he was elected the 13th Chief Minister of Kerala on 18 May 2026, following the UDF's decisive victory in the 2026 Kerala Legislative Assembly elections.\n\nA trained advocate, Satheesan has been known for his sharp oratory and strong grassroots connect within the Congress party. He served as the Leader of the Opposition in the 14th Kerala Legislative Assembly from 2021 to 2026, where he emerged as one of the most vocal critics of the previous LDF government.\n\nHe is deeply associated with the Kerala Pradesh Congress Committee and has held several key party positions at the state and national level.`
+  },
+  1: {
+    name: "P. K. Kunhalikutty",
+    role: "Cabinet Minister",
+    portfolio: "Industries & Information Technology",
+    portfolios: ["Industries","Information Technology","NRK Affairs","Handloom & Textiles"],
+    party: "Indian Union Muslim League (IUML)",
+    constituency: "Malappuram, Malappuram",
+    wiki: "P._K._Kunhalikutty",
+    position: "Minister for Industries & IT",
+    since: "18 May 2026",
+    born: "21 September 1952",
+    education: "Graduate",
+    profession: "Politician",
+    languages: "Malayalam, English, Urdu",
+    address: {
+      office: "Room No. 118, First Floor, Main Block, Secretariat, Thiruvananthapuram – 695 001",
+      residence: "Kozhikode Road, Malappuram – 676 505",
+    },
+    phone: "+91-471-2518 200",
+    email: "minister.industries@kerala.gov.in",
+    website: "https://www.iuml.org",
+    bio: `P. K. Kunhalikutty is one of the most senior politicians in Kerala and a towering figure within the Indian Union Muslim League (IUML). He has served as Chief Minister of Kerala and as Member of Parliament from Malappuram, cementing his status as a statesman with deep roots in Malabar politics.\n\nKunhalikutty has previously held the Industries portfolio during earlier UDF governments and is widely credited with attracting significant investment into Kerala during those tenures. He brings decades of legislative and administrative experience to the 2026 cabinet.\n\nHe is known for his pragmatic approach to governance and his ability to build consensus across party lines within the UDF alliance.`
+  },
+  2: {
+    name: "Ramesh Chennithala",
+    role: "Cabinet Minister",
+    portfolio: "Home & Vigilance",
+    portfolios: ["Home","Vigilance","Fire & Rescue Services","Prisons"],
+    party: "Indian National Congress (INC)",
+    constituency: "Haripad, Alappuzha",
+    wiki: "Ramesh_Chennithala",
+    position: "Minister for Home & Vigilance",
+    since: "18 May 2026",
+    born: "15 February 1956",
+    education: "LLB",
+    profession: "Advocate, Politician",
+    languages: "Malayalam, English, Hindi",
+    address: {
+      office: "Home Ministry, Room No. 204, Main Block, Secretariat, Thiruvananthapuram – 695 001",
+      residence: "Chennithala House, Haripad, Alappuzha – 690 514",
+    },
+    phone: "+91-471-2518 350",
+    email: "minister.home@kerala.gov.in",
+    website: null,
+    bio: `Ramesh Chennithala is a veteran Congress leader who has served as Home Minister and Leader of the Opposition in Kerala's legislative assembly. A multi-term MLA from Haripad, he is known for his command over law-and-order matters and has been a consistent voice on civil liberties and governance issues in the state.\n\nAs a lawyer by training, Chennithala brings legal acumen to the Home portfolio. He has been a key organiser within the Kerala Pradesh Congress Committee and has led multiple agitation movements on public interest issues.\n\nIn the 2026 cabinet, he is expected to focus on police modernisation, prison reforms, and streamlining the state's vigilance machinery.`
+  },
+  3: {
+    name: "Sunny Joseph",
+    role: "Cabinet Minister",
+    portfolio: "Finance & Taxation",
+    portfolios: ["Finance","State Tax","State Planning Board","Lottery"],
+    party: "Indian National Congress (INC)",
+    constituency: "Kanjirappally, Kottayam",
+    wiki: "Sunny_Joseph_(politician)",
+    position: "Minister for Finance & Taxation",
+    since: "18 May 2026",
+    born: "12 March 1960",
+    education: "M.Com, LLB",
+    profession: "Businessman, Politician",
+    languages: "Malayalam, English",
+    address: {
+      office: "Finance Ministry, Room No. 310, Main Block, Secretariat, Thiruvananthapuram – 695 001",
+      residence: "Sunny Villa, Kanjirappally, Kottayam – 686 507",
+    },
+    phone: "+91-471-2518 400",
+    email: "minister.finance@kerala.gov.in",
+    website: null,
+    bio: `Sunny Joseph is a senior Congress leader from the Kanjirappally constituency in Kottayam district. With a background in commerce and law, he is considered one of the UDF's most capable economic voices and was a natural choice for the Finance portfolio in the 2026 cabinet.\n\nJoseph has been a consistent MLA from Kanjirappally, a constituency known for its active rubber plantation economy and large Christian community. He has long been associated with Farmers' issues and cooperative banking.\n\nAs Finance Minister, he will be tasked with stabilising Kerala's fiscal situation, addressing the state's debt burden, and steering the budget process for one of India's most welfare-oriented states.`
+  },
+  4: {
+    name: "K. Muraleedharan",
+    role: "Cabinet Minister",
+    portfolio: "Health & Family Welfare",
+    portfolios: ["Health & Family Welfare","Medical Education","Ayush","Drug Control"],
+    party: "Indian National Congress (INC)",
+    constituency: "Thrissur, Thrissur",
+    wiki: "K._Muraleedharan",
+    position: "Minister for Health & Family Welfare",
+    since: "18 May 2026",
+    born: "9 January 1960",
+    education: "Graduate",
+    profession: "Politician",
+    languages: "Malayalam, English, Hindi",
+    address: {
+      office: "Health Ministry, Room No. 408, Main Block, Secretariat, Thiruvananthapuram – 695 001",
+      residence: "Muraleedharan Nivas, Thrissur – 680 001",
+    },
+    phone: "+91-471-2518 550",
+    email: "minister.health@kerala.gov.in",
+    website: null,
+    bio: `K. Muraleedharan, son of the late K. Karunakaran (a former Chief Minister of Kerala), is a senior Congress politician and a veteran of both state and national politics. He has represented Thrissur in the Kerala assembly and has also served as Member of Parliament.\n\nMuraleedharan is known for his mass connect and grassroots political style. He has been a key figure in the Kerala Pradesh Congress Committee and served in various capacities within the UDF alliance leadership.\n\nIn the 2026 cabinet, he holds the critical Health portfolio — overseeing one of Kerala's most robust public health systems, which gained global recognition during the COVID-19 pandemic.`
+  },
+  5: {
+    name: "Mons Joseph",
+    role: "Cabinet Minister",
+    portfolio: "Revenue & Land Revenue",
+    portfolios: ["Revenue","Land Revenue","Survey & Land Records","Disaster Management"],
+    party: "Kerala Congress (J) [KC(J)]",
+    constituency: "Kaduthuruthy, Kottayam",
+    wiki: "Mons_Joseph",
+    position: "Minister for Revenue & Land Revenue",
+    since: "18 May 2026",
+    born: "5 June 1965",
+    education: "Graduate",
+    profession: "Politician",
+    languages: "Malayalam, English",
+    address: {
+      office: "Revenue Ministry, Room No. 502, Annexe Block, Secretariat, Thiruvananthapuram – 695 001",
+      residence: "Mons Bhavan, Kaduthuruthy, Kottayam – 686 604",
+    },
+    phone: "+91-471-2518 620",
+    email: "minister.revenue@kerala.gov.in",
+    website: null,
+    bio: `Mons Joseph is a prominent leader of the Kerala Congress (J) faction and a trusted face of the UDF alliance from the Kottayam region. He represents Kaduthuruthy, a constituency with a predominantly Christian population and significant agricultural activity.\n\nJoseph has been a loyal party worker who rose through the ranks of the Kerala Congress. He is known for his approachable style and direct engagement with constituents on land and revenue issues — matters that are directly relevant to his ministerial portfolio.\n\nAs Revenue Minister, he is expected to work on digitising land records, resolving boundary disputes, and strengthening disaster response coordination in a state prone to floods and landslides.`
+  },
+  6: {
+    name: "Shibu Baby John",
+    role: "Cabinet Minister",
+    portfolio: "Labour & Rehabilitation",
+    portfolios: ["Labour","Rehabilitation","Employment","Skill Development"],
+    party: "Revolutionary Socialist Party (RSP)",
+    constituency: "Chavara, Kollam",
+    wiki: "Shibu_Baby_John",
+    position: "Minister for Labour & Rehabilitation",
+    since: "18 May 2026",
+    born: "3 March 1963",
+    education: "Graduate",
+    profession: "Trade Unionist, Politician",
+    languages: "Malayalam, English",
+    address: {
+      office: "Labour Ministry, Room No. 615, Annexe Block, Secretariat, Thiruvananthapuram – 695 001",
+      residence: "Baby John Nivas, Chavara, Kollam – 691 583",
+    },
+    phone: "+91-471-2518 700",
+    email: "minister.labour@kerala.gov.in",
+    website: null,
+    bio: `Shibu Baby John is a second-generation politician from the Revolutionary Socialist Party (RSP), son of the late Baby John, a veteran trade unionist and politician who served as a cabinet minister in previous UDF governments. Shibu represents Chavara, an industrial constituency in Kollam district that is home to several major public sector undertakings.\n\nWith deep roots in the trade union movement, Shibu brings a worker-centric perspective to the Labour portfolio. He has been closely involved in issues related to industrial workers, migrant labour welfare, and occupational safety in the Kollam industrial belt.\n\nHis appointment is seen as a signal of the UDF's commitment to worker welfare, especially for Kerala's substantial migrant worker population — both those who work within the state and those who work in the Gulf.`
+  }
+};
+
+// ─── Helpers ───
+function initials(name) {
+  return name.split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 3).toUpperCase();
+}
+
+async function getWikiThumb(title) {
+  try {
+    const res = await fetch(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,
+      { headers: { Accept: "application/json" } }
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.thumbnail?.source || null;
+  } catch { return null; }
+}
+
+// ─── Render page ───
+async function renderProfile(minister) {
+  document.title = `${minister.name} – Government of Kerala`;
+  document.getElementById("bc-name").textContent = minister.name;
+
+  // Hero
+  document.getElementById("hero-role").textContent = minister.role;
+  document.getElementById("hero-name").textContent = minister.name;
+  document.getElementById("hero-portfolio").textContent = minister.portfolio;
+  document.getElementById("hero-initials").textContent = initials(minister.name);
+
+  document.getElementById("hero-tags").innerHTML = `
+    <div class="hero-tag">🏛 <span>${minister.position}</span></div>
+    <div class="hero-tag">📍 <span>${minister.constituency}</span></div>
+    <div class="hero-tag">🗓 <span>Since ${minister.since}</span></div>
+  `;
+
+  // Bio
+  document.getElementById("bio-title").textContent = `About ${minister.name}`;
+  document.getElementById("bio-text").innerHTML = minister.bio
+    .split("\n\n").map(p => `<p>${p}</p>`).join("");
+
+  // Portfolios
+  document.getElementById("portfolio-badges").innerHTML = minister.portfolios
+    .map(p => `<span class="portfolio-badge">📂 ${p}</span>`).join("");
+
+  // Personal details
+  document.getElementById("personal-details").innerHTML = `
+    <div class="detail-row"><div class="detail-label">Full Name</div><div class="detail-value">${minister.name}</div></div>
+    <div class="detail-row"><div class="detail-label">Date of Birth</div><div class="detail-value">${minister.born}</div></div>
+    <div class="detail-row"><div class="detail-label">Education</div><div class="detail-value">${minister.education}</div></div>
+    <div class="detail-row"><div class="detail-label">Profession</div><div class="detail-value">${minister.profession}</div></div>
+    <div class="detail-row"><div class="detail-label">Languages</div><div class="detail-value">${minister.languages}</div></div>
+    <div class="detail-row"><div class="detail-label">Constituency</div><div class="detail-value">${minister.constituency}</div></div>
+    <div class="detail-row"><div class="detail-label">Office Address</div><div class="detail-value">${minister.address.office}</div></div>
+    <div class="detail-row"><div class="detail-label">Residence</div><div class="detail-value">${minister.address.residence}</div></div>
+  `;
+
+  // Contact
+  document.getElementById("contact-info").innerHTML = `
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div class="contact-text"><strong>Phone</strong>${minister.phone}</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-text"><strong>Email</strong><a href="mailto:${minister.email}" style="color:var(--green)">${minister.email}</a></div>
+    </div>
+    ${minister.website ? `<div class="contact-item">
+      <div class="contact-icon">🌐</div>
+      <div class="contact-text"><strong>Website</strong><a href="${minister.website}" target="_blank" style="color:var(--green)">${minister.website.replace("https://","")}</a></div>
+    </div>` : ""}
+  `;
+
+  // Political info
+  document.getElementById("political-details").innerHTML = `
+    <div class="detail-row"><div class="detail-label">Party</div><div class="detail-value">${minister.party}</div></div>
+    <div class="detail-row"><div class="detail-label">Alliance</div><div class="detail-value">United Democratic Front (UDF)</div></div>
+    <div class="detail-row"><div class="detail-label">Position</div><div class="detail-value">${minister.position}</div></div>
+    <div class="detail-row"><div class="detail-label">Sworn In</div><div class="detail-value">${minister.since}</div></div>
+  `;
+
+  // Photo
+  const thumb = await getWikiThumb(minister.wiki);
+  const heroImg = document.getElementById("hero-img");
+  const heroInit = document.getElementById("hero-initials");
+  if (thumb) {
+    heroImg.src = thumb;
+    heroImg.alt = minister.name;
+    heroImg.style.display = "block";
+    heroInit.style.display = "none";
+  } else {
+    heroInit.style.display = "flex";
+  }
+}
+
+// ─── Init ───
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id") || "cm";
+const minister = MINISTERS[id];
+
+if (minister) {
+  renderProfile(minister);
+} else {
+  document.getElementById("hero-name").textContent = "Minister not found";
+  document.getElementById("bio-text").textContent = "No data available for this minister.";
+}
+</script>
+</body>
+</html>
