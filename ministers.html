@@ -27,7 +27,6 @@
       color: var(--text-main);
     }
 
-    /* ── TOP STRIP ── */
     .top-strip {
       background: var(--green);
       text-align: center;
@@ -38,7 +37,7 @@
     }
     .top-strip span { color: var(--gold); font-weight: 500; }
 
-    /* ── NAVBAR ── */
+  
     .gov-nav {
       background: #fff;
       border-bottom: 3px solid var(--green);
@@ -148,7 +147,6 @@
     }
     .nav-search button:hover { background: var(--green-dark); }
 
-    /* ── PAGE HEADER ── */
     .page-header {
       background: var(--green-dark);
       padding: 52px 2rem 44px;
@@ -228,7 +226,7 @@
     }
     .meta-chip span { color: var(--gold); font-weight: 500; }
 
-    /* ── MINISTERS GRID ── */
+    
     .ministers-section {
       max-width: 1200px;
       margin: 0 auto;
@@ -259,7 +257,7 @@
       border-radius: 20px;
     }
 
-    /* CM CARD */
+    
     .cm-card-wrap {
       margin-bottom: 36px;
     }
@@ -369,7 +367,6 @@
     .cm-constituency span { display: flex; align-items: center; gap: 5px; }
     .cm-constituency strong { color: var(--text-main); font-weight: 500; }
 
-    /* Click hint */
     .click-hint {
       display: inline-flex;
       align-items: center;
@@ -384,7 +381,7 @@
     .cm-card:hover .click-hint,
     .m-card:hover .click-hint { opacity: 1; }
 
-    /* MINISTERS GRID */
+    
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -497,7 +494,6 @@
       font-weight: 300;
     }
 
-    /* View profile arrow */
     .view-profile {
       display: flex;
       align-items: center;
@@ -513,7 +509,7 @@
     .m-card:hover .view-profile { opacity: 1; transform: translateX(0); }
     .view-profile svg { width: 12px; height: 12px; }
 
-    /* Loading skeleton */
+   
     .skeleton {
       background: linear-gradient(90deg, #e8f4ec 25%, #d0e8d8 50%, #e8f4ec 75%);
       background-size: 200% 100%;
@@ -521,7 +517,6 @@
     }
     @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
 
-    /* ── FOOTER ── */
     footer { background: var(--green-dark); color: rgba(255,255,255,0.5); }
     .footer-inner {
       max-width: 1200px;
@@ -590,7 +585,7 @@
   </div>
 </nav>
 
-<!-- PAGE HEADER -->
+
 <div class="page-header">
   <div class="page-header-inner">
     <div class="page-eyebrow">UDF Government · Kerala 2026</div>
@@ -605,7 +600,7 @@
   </div>
 </div>
 
-<!-- MINISTERS SECTION -->
+
 <div class="ministers-section">
 
   <div class="section-head">
@@ -613,7 +608,7 @@
     <div class="section-count">7 Ministers · Click any card to view profile</div>
   </div>
 
-  <!-- CM FEATURED CARD -->
+ 
   <div class="cm-card-wrap">
     <a class="cm-card" href="minister-detail.html?id=cm">
       <div class="cm-accent"></div>
@@ -640,7 +635,7 @@
     </a>
   </div>
 
-  <!-- MINISTERS GRID -->
+  
   <div class="grid" id="ministers-grid"></div>
 
 </div>
@@ -705,10 +700,8 @@ async function getWikiThumb(title) {
     return data.thumbnail?.source || null;
   } catch { return null; }
 }
-
 async function buildGrid() {
   const grid = document.getElementById("ministers-grid");
-
   ministers.forEach((m, i) => {
     const pc = partyClass[m.party] || "";
     const card = document.createElement("a");
@@ -738,7 +731,6 @@ async function buildGrid() {
     `;
     grid.appendChild(card);
   });
-
   await Promise.all(ministers.map(async (m, i) => {
     const photoWrap = document.getElementById(`photo-${i}`);
     const img = document.getElementById(`img-${i}`);
@@ -754,7 +746,6 @@ async function buildGrid() {
     }
   }));
 }
-
 async function loadCMPhoto() {
   const img = document.getElementById("cm-img");
   const initDiv = document.getElementById("cm-initials");
@@ -767,7 +758,6 @@ async function loadCMPhoto() {
     initDiv.style.display = "flex";
   }
 }
-
 buildGrid();
 loadCMPhoto();
 </script>

@@ -27,7 +27,7 @@
       color: var(--text-main);
     }
 
-    /* ── TOP STRIP ── */
+   
     .top-strip {
       background: var(--green);
       text-align: center;
@@ -38,7 +38,7 @@
     }
     .top-strip span { color: var(--gold); font-weight: 500; }
 
-    /* ── NAVBAR ── */
+    
     .gov-nav {
       background: #fff;
       border-bottom: 3px solid var(--green);
@@ -110,7 +110,7 @@
     }
     .nav-links a:hover { color: var(--green); border-bottom-color: var(--gold); }
 
-    /* ── BACK BUTTON ── */
+    
     .back-bar {
       background: var(--green-light);
       border-bottom: 1px solid var(--border);
@@ -161,7 +161,7 @@
     .breadcrumb-trail a:hover { text-decoration: underline; }
     .breadcrumb-sep { color: var(--border); }
 
-    /* ── HERO ── */
+   
     .profile-hero {
       background: var(--green-dark);
       position: relative;
@@ -260,7 +260,7 @@
     }
     .hero-tag span { color: #fff; font-weight: 500; }
 
-    /* ── CONTENT ── */
+   
     .profile-content {
       max-width: 1200px;
       margin: 0 auto;
@@ -271,7 +271,7 @@
       align-items: start;
     }
 
-    /* Section headings */
+    
     .section-label {
       font-size: 10px;
       letter-spacing: 0.14em;
@@ -312,7 +312,6 @@
     .bio-text p { margin-bottom: 12px; }
     .bio-text p:last-child { margin-bottom: 0; }
 
-    /* Details table */
     .detail-row {
       display: flex;
       gap: 12px;
@@ -344,7 +343,7 @@
     }
     .detail-value a:hover { text-decoration: underline; }
 
-    /* Contact card */
+   
     .contact-card {
       background: var(--green-light);
       border: 1px solid var(--border);
@@ -383,7 +382,6 @@
     .contact-text { font-size: 13px; color: var(--text-main); line-height: 1.5; }
     .contact-text strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 500; margin-bottom: 2px; }
 
-    /* Portfolio badges */
     .portfolio-badge {
       display: inline-block;
       background: var(--green-light);
@@ -396,7 +394,7 @@
       margin: 4px 4px 4px 0;
     }
 
-    /* Loading */
+    
     .skeleton {
       background: linear-gradient(90deg, #e8f4ec 25%, #d0e8d8 50%, #e8f4ec 75%);
       background-size: 200% 100%;
@@ -405,7 +403,7 @@
     }
     @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
 
-    /* Footer */
+  
     footer { background: var(--green-dark); color: rgba(255,255,255,0.4); }
     .footer-inner { max-width:1200px; margin:0 auto; padding:28px 2rem; display:flex; justify-content:space-between; align-items:center; }
     .footer-inner span { font-size:12px; }
@@ -446,7 +444,6 @@
   </div>
 </nav>
 
-<!-- BACK BAR -->
 <div class="back-bar">
   <div class="back-bar-inner">
     <a class="back-btn" href="ministers.html">
@@ -463,7 +460,7 @@
   </div>
 </div>
 
-<!-- HERO -->
+
 <div class="profile-hero">
   <div class="hero-inner">
     <div class="hero-photo-wrap" id="hero-photo">
@@ -480,9 +477,8 @@
   </div>
 </div>
 
-<!-- MAIN CONTENT -->
 <div class="profile-content">
-  <!-- LEFT -->
+ 
   <div>
     <div class="section-label">Biography</div>
     <div class="info-card">
@@ -507,7 +503,7 @@
     </div>
   </div>
 
-  <!-- RIGHT SIDEBAR -->
+
   <div>
     <div class="section-label">Contact</div>
     <div class="contact-card">
@@ -539,7 +535,7 @@
 </footer>
 
 <script>
-// ─── All minister data ───
+
 const MINISTERS = {
   cm: {
     name: "V. D. Satheesan",
@@ -704,7 +700,7 @@ const MINISTERS = {
   }
 };
 
-// ─── Helpers ───
+
 function initials(name) {
   return name.split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 3).toUpperCase();
 }
@@ -721,12 +717,11 @@ async function getWikiThumb(title) {
   } catch { return null; }
 }
 
-// ─── Render page ───
 async function renderProfile(minister) {
   document.title = `${minister.name} – Government of Kerala`;
   document.getElementById("bc-name").textContent = minister.name;
 
-  // Hero
+ 
   document.getElementById("hero-role").textContent = minister.role;
   document.getElementById("hero-name").textContent = minister.name;
   document.getElementById("hero-portfolio").textContent = minister.portfolio;
@@ -738,16 +733,16 @@ async function renderProfile(minister) {
     <div class="hero-tag">🗓 <span>Since ${minister.since}</span></div>
   `;
 
-  // Bio
+
   document.getElementById("bio-title").textContent = `About ${minister.name}`;
   document.getElementById("bio-text").innerHTML = minister.bio
     .split("\n\n").map(p => `<p>${p}</p>`).join("");
 
-  // Portfolios
+  
   document.getElementById("portfolio-badges").innerHTML = minister.portfolios
     .map(p => `<span class="portfolio-badge">📂 ${p}</span>`).join("");
 
-  // Personal details
+  
   document.getElementById("personal-details").innerHTML = `
     <div class="detail-row"><div class="detail-label">Full Name</div><div class="detail-value">${minister.name}</div></div>
     <div class="detail-row"><div class="detail-label">Date of Birth</div><div class="detail-value">${minister.born}</div></div>
@@ -759,31 +754,12 @@ async function renderProfile(minister) {
     <div class="detail-row"><div class="detail-label">Residence</div><div class="detail-value">${minister.address.residence}</div></div>
   `;
 
-  // Contact
-  document.getElementById("contact-info").innerHTML = `
-    <div class="contact-item">
-      <div class="contact-icon">📞</div>
-      <div class="contact-text"><strong>Phone</strong>${minister.phone}</div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-icon">✉️</div>
-      <div class="contact-text"><strong>Email</strong><a href="mailto:${minister.email}" style="color:var(--green)">${minister.email}</a></div>
-    </div>
-    ${minister.website ? `<div class="contact-item">
-      <div class="contact-icon">🌐</div>
-      <div class="contact-text"><strong>Website</strong><a href="${minister.website}" target="_blank" style="color:var(--green)">${minister.website.replace("https://","")}</a></div>
-    </div>` : ""}
-  `;
+ 
+  d 
+  
+  
 
-  // Political info
-  document.getElementById("political-details").innerHTML = `
-    <div class="detail-row"><div class="detail-label">Party</div><div class="detail-value">${minister.party}</div></div>
-    <div class="detail-row"><div class="detail-label">Alliance</div><div class="detail-value">United Democratic Front (UDF)</div></div>
-    <div class="detail-row"><div class="detail-label">Position</div><div class="detail-value">${minister.position}</div></div>
-    <div class="detail-row"><div class="detail-label">Sworn In</div><div class="detail-value">${minister.since}</div></div>
-  `;
-
-  // Photo
+  
   const thumb = await getWikiThumb(minister.wiki);
   const heroImg = document.getElementById("hero-img");
   const heroInit = document.getElementById("hero-initials");
@@ -797,7 +773,7 @@ async function renderProfile(minister) {
   }
 }
 
-// ─── Init ───
+
 const params = new URLSearchParams(window.location.search);
 const id = params.get("id") || "cm";
 const minister = MINISTERS[id];
